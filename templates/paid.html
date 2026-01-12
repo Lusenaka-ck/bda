@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>PAYMENTS</title>
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="navbar">
+        <div class="icon">
+            <h2 class="logo">BDA ONLINE</h2>
+        </div>
+        <div class="menu">
+            <ul>
+                <li><a href="#">HOME</a></li>
+                <li><a href="#">ABOUT</a></li>
+                <li><a href="/make_payment">PAYMENTS</a></li>
+                <li><a href="#">MATERIALS</a></li>
+                <li><a href="/logout">LOG OUT</a></li>
+            </ul>
+        </div>
+    </div>
+<div class="container cont">
+    <h2>Amounts Paid</h2>
+
+
+
+    <!-- Payments Table -->
+    <h2>All Payments</h2>
+    <table>
+        <tr>
+            <th>User</th>
+            <th>Amount</th>
+            <th>Reference</th>
+            <th>Date</th>
+            <th>Status</th>
+            <th>Action</th>
+        </tr>
+        {% for p in payments %}
+        <tr>
+            <td>{{ p['full_name'] }}</td>
+            <td>{{ p['amount'] }}</td>
+            <td>{{ p['reference_code'] }}</td>
+            <td>{{ p['payment_date'] }}</td>
+            <td>
+                {% if p['status'] == 'Pending' %}
+                    <span class="balance-negative">{{ p['status'] }}</span>
+                {% elif p['status'] == 'Approved' %}
+                    <span class="balance-zero">{{ p['status'] }}</span>
+                {% else %}
+                    <span style="color:#dc3545;">{{ p['status'] }}</span>
+                {% endif %}
+            </td>
+            <td>
+                {% if p['status'] != 'Approved' %}
+                <form method="POST" style="display:inline-block;">
+                    <input type="hidden" name="payment_id" value="{{ p['id'] }}">
+                    <input type="hidden" name="action" value="approve">
+                    <button class="approve" type="submit">Approve</button>
+                </form>
+                {% endif %}
+                {% if p['status'] != 'Disapproved' %}
+                <form method="POST" style="display:inline-block;">
+                    <input type="hidden" name="payment_id" value="{{ p['id'] }}">
+                    <input type="hidden" name="action" value="disapprove">
+                    <button class="disapprove" type="submit">Disapprove</button>
+                </form>
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+
+</body>
+</html>

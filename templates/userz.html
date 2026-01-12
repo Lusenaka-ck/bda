@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>USERS</title>
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="navbar">
+        <div class="icon">
+            <h2 class="logo">BDA ONLINE</h2>
+        </div>
+        <div class="menu">
+            <ul>
+                <li><a href="#">HOME</a></li>
+                <li><a href="#">ABOUT</a></li>
+                <li><a href="/make_payment">PAYMENTS</a></li>
+                <li><a href="#">MATERIALS</a></li>
+                <li><a href="/logout">LOG OUT</a></li>
+            </ul>
+        </div>
+    </div>
+<div class="container cont">
+
+    <h2>All Users</h2>
+    <!-- Users Table -->
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>Package</th>
+            <th>Invoiced Amount</th>
+            <th>Total Paid</th>
+            <th>Balance</th>
+            <th>Action</th>
+        </tr>
+        {% for u in users %}
+        <tr>
+            <td>{{ u['id'] }}</td>
+            <td>{{ u['full_name'] }}</td>
+            <td>{{ u['email'] }}</td>
+            <td>{{ u['phone'] }}</td>
+            <td>{{ u['package'] }}</td>
+            <td>{{ u['invoiced_amount'] }}</td>
+            <td>{{ u['total_paid'] }}</td>
+            <td>
+                {% if u['balance'] > 0 %}
+                    <span class="balance-negative">{{ u['balance'] }}</span>
+                {% else %}
+                    <span class="balance-zero">{{ u['balance'] }}</span>
+                {% endif %}
+            </td>
+            <td>
+                {% if u['email'] != "karomboracedric@gmail.com" %}
+                <form method="POST" style="display:inline-block;">
+                    <input type="hidden" name="delete_user_id" value="{{ u['id'] }}">
+                    <button class="delete" type="submit" onclick="return confirm('Delete this user?');">Delete</button>
+                </form>
+                {% else %}
+                <button class="delete" disabled title="Cannot delete admin">Delete</button>
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+
+</body>
+</html>

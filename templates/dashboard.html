@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <div class="navbar">
+        <div class="icon">
+            <h2 class="logo">BDA ONLINE</h2>
+        </div>
+        <div class="menu">
+            <ul>
+                <li><a href="/dashboard">HOME</a></li>
+                <li><a href="/about">ABOUT</a></li>
+                <li><a href="/make_payment">PAYMENTS</a></li>
+                <li><a href="#">MATERIALS</a></li>
+                <li><a href="/logout">LOG OUT</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Main content -->
+    <div class="content container">
+        <h1>Business Data <br><span>Analytics</span><br>KASNEB</h1>
+        <p class="par">
+            Online Business Data Analytics Tutor<br>
+            Helping professionals and students turn data into actionable insights<br>
+            Passionate about simplifying analytics for smarter decisions.
+        </p>
+    </div>
+
+    <!-- User action panel -->
+    <div class="cont container">
+        <p>Welcome,<br> {{ session['user_name'] }} </p>
+        {% if session['user_email'] == "karomboracedric@gmail.com" %}
+    <br>
+     <p>ADMIN </p>
+    <a href="{{ url_for('userz') }}">Users</a>
+     <br>
+    <a href="{{ url_for('paid') }}">Payment</a>
+{% endif %}
+
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        &copy; 2026 @BDA Online Tutor | KASNEB-exam-Oriented Training
+    </footer>
+
+</body>
+</html>

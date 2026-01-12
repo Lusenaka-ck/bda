@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Make Payment</title>
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="navbar">
+        <div class="icon">
+            <h2 class="logo">BDA ONLINE</h2>
+        </div>
+        <div class="menu">
+            <ul>
+                <li><a href="#">HOME</a></li>
+                <li><a href="#">ABOUT</a></li>
+                <li><a href="/make_payment">PAYMENTS</a></li>
+                <li><a href="#">MATERIALS</a></li>
+                <li><a href="/logout">LOG OUT</a></li>
+            </ul>
+        </div>
+    </div>
+<div class="container">
+    <h2>PAYMENTS</h2>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="flash-{{ category }}">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <p><strong>Name:</strong> {{ user['full_name'] }} | <strong>Email:</strong> {{ user['email'] }}</p>
+    <p><strong>Package:</strong> {{ user['package'] }} | <strong>Invoiced Amount:</strong> {{ user['invoiced_amount'] }} | 
+        <strong>Balance:</strong>
+        {% if user['balance'] > 0 %}
+            <span class="balance-negative">{{ user['balance'] }}</span>
+        {% else %}
+            <span class="balance-zero">{{ user['balance'] }}</span>
+        {% endif %}
+    </p>
+
+    <!-- Payment Form -->
+    <form method="POST">
+        <label for="amount">Payment Amount:</label>
+        <input type="number" name="amount" id="amount" step="0.01" required>
+
+        <label for="reference_code">Reference Code:</label>
+        <input type="text" name="reference_code" id="reference_code" required>
+
+        <button type="submit">Submit Payment</button>
+    </form>
+
+    <h3>Payment History</h3>
+    {% if payments %}
+        <table>
+            <tr>
+                <th>Amount</th>
+                <th>Reference Code</th>
+                <th>Date</th>
+                <th>Status</th>
+            </tr>
+            {% for p in payments %}
+            <tr>
+                <td>{{ p['amount'] }}</td>
+                <td>{{ p['reference_code'] }}</td>
+                <td>{{ p['payment_date'] }}</td>
+                <td>
+                    {% if p['status'] == 'Pending' %}
+                        <span class="balance-negative">{{ p['status'] }}</span>
+                    {% elif p['status'] == 'Approved' %}
+                        <span class="balance-zero">{{ p['status'] }}</span>
+                    {% else %}
+                        <span style="color: #d9534f;">{{ p['status'] }}</span>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+    {% else %}
+        <p>No payments made yet.</p>
+    {% endif %}
+</div>
+</body>
+</html>
